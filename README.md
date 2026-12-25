@@ -1,6 +1,6 @@
 # Mostres de Compila
 
-Tres webs de mostra, només de frontend, enllaçades des del portfoli de [compila.cat](https://compila.cat/portfoli/). Els negocis i les dades són inventats.
+Tres webs de mostra, només de frontend, enllaçades des de [compila.cat](https://compila.cat/). Els negocis i les dades són inventats.
 
 | Carpeta | Mostra | Servei que ensenya |
 | --- | --- | --- |

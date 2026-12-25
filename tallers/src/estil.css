@@ -1,0 +1,1391 @@
+/* Deu Dits: un programa de tallers imprès a dues tintes. Paper càlid, tinta albergínia, terracota i mostassa. */
+
+:root {
+  --paper: #ecdfc9;
+  --paper-clar: #f6eede;
+  --tinta: #2b1a17;
+  --suau: #6a5148;
+  --terra: #9c3b24;
+  --mostassa: #eaa91f;
+  --avis: #a11a2e;
+  --fil: rgba(43, 26, 23, 0.24);
+  --lletra: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
+  --marge: clamp(1rem, 4.5vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.5 var(--lletra);
+  font-optical-sizing: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 0 var(--marge) 3rem;
+  view-transition-name: pagina;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--terra);
+  outline-offset: 3px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.salta {
+  position: absolute;
+  left: var(--marge);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--tinta);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.salta:focus {
+  top: 3rem;
+}
+
+/* ---------- Tipografia ---------- */
+
+h1,
+.fila h2,
+.dates legend,
+.pila h2,
+.ref strong,
+.marca-nom {
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 10vw, 4.75rem);
+}
+
+.etiqueta {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.num {
+  color: var(--terra);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35em;
+}
+
+.num::before {
+  content: "Nº ";
+}
+
+.nota {
+  color: var(--suau);
+  font-size: 0.9375rem;
+  max-width: 38rem;
+}
+
+/* ---------- Capçalera i peu ---------- */
+
+.cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 0.9rem var(--marge) 0.7rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.marca-punts {
+  display: grid;
+  grid-template-columns: repeat(5, 5px);
+  gap: 3px;
+}
+
+.marca-punts i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--terra);
+}
+
+.marca-nom {
+  font-size: 1.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.cap nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.cap nav a {
+  text-decoration: none;
+  padding: 0.55rem 0;
+  display: inline-block;
+}
+
+.cap nav a:hover {
+  text-decoration: underline;
+}
+
+.cap nav a[aria-current] {
+  box-shadow: inset 0 -0.5em var(--mostassa);
+}
+
+.compte:not(:empty) {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.35em;
+  border-radius: 1em;
+  background: var(--tinta);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.peu {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 1.25rem var(--marge) 2rem;
+  border-top: 2px solid var(--tinta);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem 2rem;
+  font-size: 0.875rem;
+  color: var(--suau);
+}
+
+.peu-mostra {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+  max-width: 26rem;
+}
+
+.peu-mostra p {
+  min-height: 1.4em;
+  color: var(--tinta);
+}
+
+.boto-pla {
+  background: none;
+  border: 1.5px solid var(--tinta);
+  border-radius: 2px;
+  padding: 0.55rem 0.9rem;
+  min-height: 2.75rem;
+  font-weight: 650;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.boto-pla:hover {
+  background: var(--tinta);
+  color: var(--paper);
+}
+
+/* ---------- Botons ---------- */
+
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--tinta);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.boto:hover {
+  background: var(--terra);
+}
+
+.boto:active {
+  transform: translateY(1px);
+}
+
+.boto-gran {
+  width: 100%;
+  min-height: 3.75rem;
+  font-size: 1.1875rem;
+}
+
+.enrere {
+  display: inline-block;
+  padding: 0.6rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.enrere::before {
+  content: "← ";
+}
+
+.accions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Dibuixos a dues tintes ---------- */
+
+.glif {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.glif g {
+  fill: currentColor;
+}
+
+.glif-b {
+  color: var(--mostassa);
+}
+
+.glif-a {
+  color: var(--terra);
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Places ---------- */
+
+.punts {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.punt {
+  width: 0.56rem;
+  height: 0.56rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.punt.ocupada {
+  background: currentColor;
+}
+
+.punt.teva {
+  background: var(--mostassa);
+  border-color: var(--tinta);
+}
+
+/* ---------- Portada ---------- */
+
+.inici-cap {
+  padding: clamp(1.25rem, 4vw, 3rem) 0 clamp(1.25rem, 3vw, 2.25rem);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.inici-cap p {
+  max-width: 30rem;
+  font-size: 1.125rem;
+}
+
+.files {
+  border-top: 2px solid var(--tinta);
+}
+
+.fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  grid-template-areas:
+    "glif cap"
+    "glif fets"
+    "dates dates";
+  gap: 0.3rem 0.9rem;
+  padding: 1.15rem 0 1.25rem;
+  border-bottom: 1px solid var(--fil);
+}
+
+.fila-glif {
+  grid-area: glif;
+  padding-top: 0.2rem;
+}
+
+.fila-cap {
+  grid-area: cap;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.fila h2 {
+  font-size: clamp(1.75rem, 6.4vw, 2.5rem);
+}
+
+.fila h2 a {
+  text-decoration: none;
+}
+
+.fila h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.fila:hover h2 a {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--mostassa);
+}
+
+.fila-qui {
+  color: var(--suau);
+}
+
+.fila-fets {
+  grid-area: fets;
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.fila-fets strong {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.fila-dates {
+  grid-area: dates;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.xip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.05rem;
+  min-height: 3.1rem;
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 2px;
+  background: var(--paper-clar);
+  text-decoration: none;
+  line-height: 1.25;
+  transition: background-color 0.15s;
+}
+
+a.xip:hover {
+  background: var(--mostassa);
+}
+
+.xip-dia {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.xip-places {
+  font-size: 0.8125rem;
+}
+
+.xip.es-ple {
+  border: 1.5px dashed var(--fil);
+  background: none;
+  color: var(--suau);
+}
+
+.xip.es-ple .xip-dia {
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.avis {
+  margin-top: 1.75rem;
+  padding-left: 0.9rem;
+  border-left: 6px solid var(--mostassa);
+  max-width: 34rem;
+}
+
+.avis a {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (min-width: 62rem) {
+  .fila {
+    grid-template-columns: 5.5rem minmax(0, 1.25fr) 9.5rem minmax(0, 23rem);
+    grid-template-areas: "glif cap fets dates";
+    align-items: center;
+    gap: 0 2rem;
+    padding: 1.5rem 0;
+  }
+
+  .fila-fets {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .fila-fets strong {
+    font-size: 1.5rem;
+    order: -1;
+  }
+
+  .fila-dates {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Fitxa del taller ---------- */
+
+.taller {
+  display: grid;
+  gap: 0 4.5rem;
+}
+
+.taller-info {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Al mòbil, les dates van abans de la lletra petita: és el que has vingut a triar. */
+@media (max-width: 61.99rem) {
+  .taller {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .taller-info {
+    display: contents;
+  }
+
+  .taller-info > * {
+    margin-top: 0.6rem;
+  }
+
+  .taller-info > .etiqueta {
+    margin-top: 0;
+  }
+
+  .taller > .tria {
+    order: 2;
+  }
+
+  .taller-info > .fets {
+    order: 3;
+    margin-top: 2.25rem;
+  }
+}
+
+.taller-info h1 {
+  font-size: clamp(2.5rem, 10vw, 4.25rem);
+}
+
+.taller-qui {
+  color: var(--suau);
+}
+
+.peca {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: 22rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  border-block: 1px solid var(--fil);
+  overflow: hidden;
+}
+
+.peca .glif {
+  position: absolute;
+  inset: 12% 0 18%;
+  height: 70%;
+  transition: opacity 0.4s;
+}
+
+.peca canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.peca canvas:active {
+  cursor: grabbing;
+}
+
+.peca.es-3d canvas {
+  opacity: 1;
+}
+
+.peca.es-3d .glif {
+  opacity: 0;
+}
+
+.peca figcaption {
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--suau);
+  pointer-events: none;
+}
+
+.peca-gira {
+  visibility: hidden;
+}
+
+.peca.es-3d .peca-gira {
+  visibility: visible;
+}
+
+.resum {
+  margin-top: 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.42;
+  max-width: 36rem;
+}
+
+.fets {
+  margin-top: 0.75rem;
+  border-bottom: 1px solid var(--fil);
+  max-width: 36rem;
+}
+
+.fets div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--fil);
+}
+
+.fets dt {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-top: 0.2em;
+}
+
+.tria {
+  margin-top: 2rem;
+  min-width: 0;
+}
+
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.6rem, 2.5vw, 1.1rem);
+  font-size: clamp(0.75rem, 3.3vw, 0.8125rem);
+  font-weight: 600;
+  color: var(--suau);
+  margin-bottom: 1.1rem;
+}
+
+.passos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pas-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.passos [aria-current] {
+  color: var(--tinta);
+  font-weight: 750;
+}
+
+.passos [aria-current] .pas-num {
+  background: var(--mostassa);
+  border-color: var(--tinta);
+}
+
+.passos .fet .pas-num {
+  background: var(--suau);
+  border-color: var(--suau);
+  color: var(--paper);
+}
+
+.dates {
+  border: 0;
+  min-width: 0;
+}
+
+.dates legend {
+  font-size: 1.9rem;
+  padding: 0;
+  margin-bottom: 0.7rem;
+}
+
+.data {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "marca dia places"
+    "marca hora places";
+  align-items: center;
+  gap: 0 0.75rem;
+  padding: 0.7rem 0.85rem;
+  min-height: 4rem;
+  border: 1.5px solid var(--tinta);
+  background: var(--paper-clar);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.data + .data {
+  margin-top: -1.5px;
+}
+
+.data input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: inherit;
+}
+
+.data-marca {
+  grid-area: marca;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.data-dia {
+  grid-area: dia;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.data-dia::first-letter {
+  text-transform: uppercase;
+}
+
+.data-hora {
+  grid-area: hora;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-places {
+  grid-area: places;
+  display: grid;
+  justify-items: end;
+  gap: 0.2rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.data:hover:not(.es-plena) {
+  background: #fbf6ea;
+}
+
+.data:has(input:checked) {
+  background: var(--tinta);
+  color: var(--paper);
+  z-index: 1;
+}
+
+.data:has(input:checked) .data-marca {
+  background: var(--mostassa);
+  border-color: var(--mostassa);
+  box-shadow: inset 0 0 0 3px var(--tinta);
+}
+
+.data:has(input:focus-visible) {
+  outline: 3px solid var(--terra);
+  outline-offset: 3px;
+  z-index: 2;
+}
+
+.data.es-plena {
+  background: none;
+  border-color: var(--fil);
+  color: var(--suau);
+  cursor: not-allowed;
+}
+
+.data.es-plena .data-dia {
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.data.es-plena .data-marca {
+  border-style: dashed;
+}
+
+.data.es-plena .data-queden {
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta);
+}
+
+.quantes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0 0.9rem;
+  font-weight: 650;
+}
+
+.comptador {
+  display: inline-flex;
+  align-items: center;
+}
+
+.comptador button {
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 2px;
+  background: var(--paper-clar);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.comptador button:hover:not(:disabled) {
+  background: var(--mostassa);
+}
+
+.comptador button:disabled {
+  border-color: var(--fil);
+  color: var(--fil);
+  background: none;
+  cursor: not-allowed;
+}
+
+.comptador output {
+  width: 3.25rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+main[data-vista="taller"] {
+  padding-bottom: 7.5rem;
+}
+
+.peu-tria {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem var(--marge) calc(0.7rem + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 2px solid var(--tinta);
+}
+
+.peu-resum {
+  display: grid;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.peu-resum strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.peu-resum span {
+  font-size: 0.875rem;
+  color: var(--suau);
+}
+
+.peu-tria .boto {
+  min-width: 9.5rem;
+}
+
+.tot-ple {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+@media (min-width: 62rem) {
+  .taller {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    grid-template-areas:
+      "enrere enrere"
+      "info tria";
+    align-items: start;
+  }
+
+  .taller > .enrere {
+    grid-area: enrere;
+    justify-self: start;
+  }
+
+  .taller-info {
+    grid-area: info;
+  }
+
+  .tria {
+    grid-area: tria;
+    position: sticky;
+    top: 1.25rem;
+    margin-top: 0.4rem;
+  }
+
+  main[data-vista="taller"] {
+    padding-bottom: 3rem;
+  }
+
+  .taller-info > *,
+  .taller > .tria {
+    order: 0;
+  }
+
+  .peu-tria {
+    position: static;
+    padding: 0.9rem 0 0;
+  }
+}
+
+/* ---------- Dades i pagament ---------- */
+
+.pas,
+.feta,
+.reserves,
+.buida {
+  max-width: 40rem;
+}
+
+.pas h1,
+.feta h1,
+.reserves h1,
+.fora h1,
+.buida h1 {
+  margin: 0.4rem 0 1.25rem;
+}
+
+.reserves h1,
+.fora h1,
+.buida h1 {
+  margin-top: clamp(1.25rem, 4vw, 3rem);
+}
+
+.buida p + p,
+.reserves .buit + p {
+  margin-top: 1.25rem;
+}
+
+.resum-reserva,
+.reserva {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.2rem 0.9rem;
+  padding: 0.9rem;
+  border: 1.5px solid var(--tinta);
+  background: var(--paper-clar);
+  font-size: 0.9375rem;
+}
+
+.resum-titol,
+.reserva h2 {
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.resum-compte,
+.reserva-compte {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--fil);
+}
+
+.resum-compte strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.dades {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.camp {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.camp label {
+  font-weight: 650;
+}
+
+.camp input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 2px;
+  background: #fbf6ea;
+  color: var(--tinta);
+  font: inherit;
+}
+
+.camp input:-webkit-autofill {
+  -webkit-text-fill-color: var(--tinta);
+  box-shadow: 0 0 0 100px #fbf6ea inset;
+}
+
+.camp input[aria-invalid="true"] {
+  border-color: var(--avis);
+  box-shadow: inset 0 0 0 1px var(--avis);
+}
+
+.camp-ajuda {
+  font-size: 0.875rem;
+  color: var(--suau);
+}
+
+.camp-error,
+.error-form {
+  color: var(--avis);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.pagament {
+  padding-left: 0.9rem;
+  border-left: 6px solid var(--mostassa);
+}
+
+.pagament h2 {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Confirmació ---------- */
+
+.feta {
+  padding-top: 1.5rem;
+}
+
+.ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+}
+
+.ref span {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.ref strong {
+  font-size: 2.25rem;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem 0.2rem;
+  background: var(--mostassa);
+  user-select: all;
+}
+
+.feta-text {
+  margin-top: 1.1rem;
+  font-size: 1.1875rem;
+  line-height: 1.42;
+}
+
+.canvi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--fil);
+}
+
+.canvi .punts {
+  gap: 5px;
+}
+
+.canvi .punt {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.feta h2 {
+  margin-top: 2.25rem;
+  font-size: 1.9rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.feta .nota {
+  margin: 0.4rem 0 0.9rem;
+}
+
+/* El correu es mostra com es veuria en un programa de correu: sense la tipografia del web. */
+.correu {
+  background: #fff;
+  color: #1f1f1f;
+  border: 1px solid #b9b7aa;
+  font: 400 0.9375rem/1.5 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.correu-cap {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #dddbd0;
+  font-size: 0.8125rem;
+  color: #55554f;
+}
+
+.correu-cap div {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.correu-cap dd {
+  color: #1f1f1f;
+}
+
+.correu-cap div:last-child dd {
+  font-weight: 700;
+}
+
+.correu-cos {
+  padding: 1.1rem 1rem 1.25rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.correu table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.correu th,
+.correu td {
+  padding: 0.4rem 0;
+  border-top: 1px solid #e6e4da;
+  text-align: left;
+  vertical-align: top;
+}
+
+.correu th {
+  width: 6.5rem;
+  font-weight: 400;
+  color: #55554f;
+}
+
+/* ---------- Reserves ---------- */
+
+.llista-reserves {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.reserva.es-passada {
+  background: none;
+  border-color: var(--fil);
+  color: var(--suau);
+}
+
+.reserva-ref {
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+
+.buit {
+  font-size: 1.1875rem;
+}
+
+/* ---------- Què hem deixat fora ---------- */
+
+.fora-intro {
+  max-width: 40rem;
+  font-size: 1.1875rem;
+  line-height: 1.42;
+}
+
+.piles {
+  display: grid;
+  gap: 2.25rem 2.5rem;
+  margin-top: 2.25rem;
+}
+
+.pila {
+  padding-top: 0.9rem;
+  border-top: 8px solid var(--tinta);
+}
+
+.pila.hi-entra {
+  border-top-color: var(--terra);
+}
+
+.pila.a-ma {
+  border-top-color: var(--mostassa);
+}
+
+.pila.espera {
+  border-top: 8px dotted var(--suau);
+}
+
+.pila h2 {
+  font-size: 2.1rem;
+}
+
+.pila-nota {
+  margin-top: 0.3rem;
+  color: var(--suau);
+}
+
+.pila ul {
+  margin-top: 0.9rem;
+  border-bottom: 1px solid var(--fil);
+}
+
+.pila li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--fil);
+}
+
+.pila li strong {
+  font-weight: 700;
+}
+
+.pila li span {
+  font-size: 0.9375rem;
+  color: var(--suau);
+}
+
+@media (min-width: 56rem) {
+  .piles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Moviment: només per explicar on ets i què ha canviat ---------- */
+
+.vt-titol {
+  view-transition-name: titol;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(pagina) {
+    animation: 0.14s ease-in both surt;
+  }
+
+  ::view-transition-new(pagina) {
+    animation: 0.26s 0.06s cubic-bezier(0.2, 0.7, 0.2, 1) both entra;
+  }
+
+  html[data-sentit="enrere"]::view-transition-old(pagina) {
+    animation-name: surt-enrere;
+  }
+
+  html[data-sentit="enrere"]::view-transition-new(pagina) {
+    animation-name: entra-enrere;
+  }
+
+  ::view-transition-group(titol) {
+    animation-duration: 0.32s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @keyframes surt {
+    to {
+      opacity: 0;
+      transform: translateX(-1.5rem);
+    }
+  }
+
+  @keyframes entra {
+    from {
+      opacity: 0;
+      transform: translateX(1.5rem);
+    }
+  }
+
+  @keyframes surt-enrere {
+    to {
+      opacity: 0;
+      transform: translateX(1.5rem);
+    }
+  }
+
+  @keyframes entra-enrere {
+    from {
+      opacity: 0;
+      transform: translateX(-1.5rem);
+    }
+  }
+
+  /* Les places que acabes de reservar s'omplen d'una en una. */
+  .canvi.es-nou .punt.teva {
+    animation: omple 0.3s calc(0.45s + var(--i) * 0.16s) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+
+  @keyframes omple {
+    from {
+      background: transparent;
+      transform: scale(0.5);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
